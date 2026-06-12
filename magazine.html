@@ -220,6 +220,96 @@ footer.site{padding:56px 0 40px;border-top:1px solid var(--line)}
   <p class="mono" style="font-size:.74rem;color:var(--ink-soft);margin-top:36px">Articles open on anderbaher.in — they migrate to this domain with the Next.js build. The live trend feed (25 design publications) also lands here in the build.</p>
 </section>
 
+
+<section class="band-out"><div class="sec wrap">
+  <p class="eyebrow">The Trend Feed</p>
+  <h2>What the world's design press is publishing.</h2>
+  <p class="lede" style="margin-bottom:28px">Live headlines from Dezeen, ArchDaily, designboom and Colossal. In the full platform this runs server-side across 25 publications with trending detection and an India-focus filter.</p>
+  <div class="filters" id="tf-pills" role="group" aria-label="Filter by source">
+    <button class="btn ghost tf-pill" data-f="all" aria-pressed="true">All</button>
+  </div>
+  <div class="grid c2" id="tf-grid" aria-live="polite">
+    <p class="mono" style="font-size:.8rem;color:var(--ink-soft)">Loading the latest from the design press&hellip;</p>
+  </div>
+  <p class="mono" id="tf-note" style="font-size:.74rem;color:var(--ink-soft);margin-top:28px"></p>
+</div></section>
+
+<script>
+(function(){
+  const FEEDS = [
+    {name:'Dezeen', url:'https://www.dezeen.com/feed/'},
+    {name:'ArchDaily', url:'https://www.archdaily.com/feed'},
+    {name:'designboom', url:'https://www.designboom.com/feed/'},
+    {name:'Colossal', url:'https://www.thisiscolossal.com/feed/'}
+  ];
+  const INDIA = /\b(india|indian|mumbai|bangalore|bengaluru|delhi|kerala|goa|chennai|hyderabad|ahmedabad|jaipur)\b/i;
+  const FALLBACK = [
+    {src:'Dezeen', title:'Ten homes where courtyards blur the line between inside and outside', link:'https://www.dezeen.com', date:'This week', india:false},
+    {src:'ArchDaily', title:'Rammed earth and lime: the quiet return of breathable walls', link:'https://www.archdaily.com', date:'This week', india:true},
+    {src:'designboom', title:'Biophilic offices that treat plants as infrastructure, not decoration', link:'https://www.designboom.com', date:'This week', india:false},
+    {src:'Colossal', title:'A rooftop meadow grows above a dense city block', link:'https://www.thisiscolossal.com', date:'This week', india:false},
+    {src:'ArchDaily', title:'Monsoon-ready terraces: drainage as a design language', link:'https://www.archdaily.com', date:'This week', india:true},
+    {src:'Dezeen', title:'Microcement, terrazzo and the new tactile minimalism', link:'https://www.dezeen.com', date:'This week', india:false}
+  ];
+  const grid = document.getElementById('tf-grid');
+  const pillsWrap = document.getElementById('tf-pills');
+  const note = document.getElementById('tf-note');
+  let items = [];
+
+  function card(it){
+    return '<a class="card" href="'+it.link+'" target="_blank" rel="noopener" data-src="'+it.src+'" style="border-top:2px solid var(--leaf);padding-top:16px">' +
+      '<p class="meta" style="display:flex;gap:10px;align-items:center"><span class="tag out">'+it.src+'</span> '+it.date+(it.india?' &nbsp;<span class="tag in">India</span>':'')+'</p>' +
+      '<h3 style="margin-top:10px;font-size:1.1rem">'+it.title+'</h3></a>';
+  }
+  function render(filter){
+    const list = items.filter(i => filter==='all' || i.src===filter).slice(0, 12);
+    grid.innerHTML = list.map(card).join('') || '<p class="mono" style="font-size:.8rem">Nothing from this source right now.</p>';
+  }
+  function pills(){
+    const srcs = [...new Set(items.map(i=>i.src))];
+    srcs.forEach(s2=>{
+      const b=document.createElement('button');
+      b.className='btn ghost tf-pill'; b.dataset.f=s2; b.textContent=s2; b.setAttribute('aria-pressed','false');
+      pillsWrap.appendChild(b);
+    });
+    pillsWrap.addEventListener('click', e=>{
+      const b=e.target.closest('.tf-pill'); if(!b) return;
+      pillsWrap.querySelectorAll('.tf-pill').forEach(x=>x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true'); render(b.dataset.f);
+    });
+  }
+  function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+
+  const ctl = new AbortController();
+  const timer = setTimeout(()=>ctl.abort(), 9000);
+  Promise.allSettled(FEEDS.map(f =>
+    fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(f.url), {signal:ctl.signal})
+      .then(r=>{ if(!r.ok) throw 0; return r.text(); })
+      .then(xml=>{
+        const doc = new DOMParser().parseFromString(xml,'text/xml');
+        return [...doc.querySelectorAll('item')].slice(0,6).map(it=>{
+          const t = it.querySelector('title'); const l = it.querySelector('link');
+          const d = it.querySelector('pubDate');
+          const title = t ? t.textContent.trim() : '';
+          return {src:f.name, title:esc(title),
+            link:(l&&l.textContent.trim())||'#',
+            date: d ? new Date(d.textContent).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : '',
+            india: INDIA.test(title)};
+        });
+      })
+  )).then(res=>{
+    clearTimeout(timer);
+    items = res.filter(r=>r.status==='fulfilled').flatMap(r=>r.value).filter(i=>i.title);
+    if(items.length){
+      note.textContent = 'Live via public proxy for this demo — the production build fetches server-side with a 30-minute cache and trending detection.';
+    } else {
+      items = FALLBACK;
+      note.textContent = 'Live fetch unavailable right now (proxy limits) — showing a representative sample. The production build fetches server-side and never has this problem.';
+    }
+    pills(); render('all');
+  });
+})();
+</script>
 </main>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
