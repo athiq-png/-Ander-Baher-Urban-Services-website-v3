@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ander Baher — AI-Powered Design & Build Platform · Mumbai & Bangalore</title>
+<meta name="description" content="India's first AI-powered design and build platform. Interiors, landscapes, architecture and construction — from brief to handover. Mumbai & Bangalore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7EF;
+  --paper-out:#F1F0E3;
+  --ink:#24201A;
+  --ink-soft:#6A6258;
+  --saffron:#D9831A;
+  --saffron-deep:#B96B0D;
+  --leaf:#70AD46;
+  --leaf-deep:#4E7A2F;
+  --line:rgba(36,32,26,.16);
+  --line-strong:rgba(36,32,26,.32);
+  --radius:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--saffron-deep);outline-offset:3px;border-radius:var(--radius)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:"Playfair Display",serif;font-weight:700;font-size:1.25rem;white-space:nowrap}
+.brand em{font-style:italic;color:var(--saffron-deep)}
+.nav-links{display:flex;gap:24px;font-size:.875rem;font-weight:500;color:var(--ink-soft)}
+.nav-links a{padding:4px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink);border-bottom-color:var(--saffron)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;padding:10px 20px;border-radius:var(--radius);background:var(--ink);color:var(--paper);transition:background .15s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--saffron-deep)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* Page head */
+.page-head{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:"DM Mono",monospace;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron-deep)}
+.page-head h1,h1.display{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.12;letter-spacing:-.01em;max-width:22ch;margin:18px 0 14px}
+h1 em,h2 em{font-style:italic;color:var(--saffron-deep)}
+.lede{max-width:54ch;color:var(--ink-soft);font-size:1.05rem}
+
+/* Tags: the in/out language */
+.tag{font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft);display:inline-block}
+.tag.in{color:var(--saffron-deep);border-color:var(--saffron)}
+.tag.out{color:var(--leaf-deep);border-color:var(--leaf)}
+.price{font-family:"DM Mono",monospace;font-size:.82rem;color:var(--saffron-deep)}
+
+/* Media + placeholders */
+.media{position:relative;overflow:hidden;border-radius:var(--radius);background:#E8DCC6}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+a:hover .media img,.card:hover .media img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.media img{transition:none!important;transform:none!important}}
+.ph{width:100%;height:100%;min-height:200px;background:repeating-linear-gradient(-45deg,rgba(36,32,26,.05) 0 2px,transparent 2px 14px),linear-gradient(150deg,#E8DCC6,#D9CBAE);display:flex;align-items:flex-end;padding:16px;font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ph.green{background:repeating-linear-gradient(-45deg,rgba(36,32,26,.05) 0 2px,transparent 2px 14px),linear-gradient(150deg,#D7DCC3,#BFC9A8)}
+
+/* Section heads */
+.sec{padding:72px 0}
+.sec h2{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.7rem,3vw,2.4rem);margin:14px 0 36px;max-width:26ch}
+.rule-head{display:flex;align-items:center;gap:16px}
+.rule-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.band-out{background:var(--paper-out);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Cards */
+.grid{display:grid;gap:32px}
+.grid.c2{grid-template-columns:1fr 1fr}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.card .media{aspect-ratio:4/3;margin-bottom:14px}
+.card h3{font-family:"Playfair Display",serif;font-weight:600;font-size:1.2rem;line-height:1.25}
+.card .meta{font-family:"DM Mono",monospace;font-size:.76rem;color:var(--ink-soft);margin-top:4px}
+.card p.desc{font-size:.92rem;color:var(--ink-soft);margin-top:6px}
+
+/* Index list (hero split style) */
+.index{list-style:none}
+.index li{border-top:1px solid var(--line)}
+.index li:last-child{border-bottom:1px solid var(--line)}
+.index a,.index .row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 4px;font-weight:500;transition:padding-left .18s,color .18s}
+.index a:hover{padding-left:14px;color:var(--saffron-deep)}
+.index .from{font-family:"DM Mono",monospace;font-size:.78rem;color:var(--ink-soft);white-space:nowrap}
+
+/* Split */
+.split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.split-col{padding:36px 40px 44px 0}
+.split-col + .split-col{border-left:1px solid var(--line-strong);padding-left:40px;padding-right:0}
+.split-word{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1}
+.split-col .meaning{font-family:"DM Mono",monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+.split-col[data-side="in"] .split-word{color:var(--saffron-deep)}
+.split-col[data-side="out"] .split-word{color:var(--leaf-deep)}
+.split-col[data-side="out"] .index a:hover{color:var(--leaf-deep)}
+
+/* Forms */
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--saffron);outline-offset:0;border-color:var(--saffron)}
+.field .hint{font-size:.8rem;color:var(--ink-soft);margin-top:5px}
+.choice{display:flex;flex-wrap:wrap;gap:10px}
+.choice label{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:500;cursor:pointer}
+.choice input{accent-color:var(--saffron-deep)}
+.choice label:has(input:checked){border-color:var(--saffron-deep);background:#fff}
+
+/* Manifesto / beliefs */
+.beliefs{counter-reset:b;list-style:none;border-top:1px solid var(--line)}
+.beliefs li{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.beliefs h3{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:1.25rem}
+.beliefs p{color:var(--ink-soft);max-width:56ch}
+
+/* Portfolio tiles */
+.folio{display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+.folio .tile{grid-column:span 2;display:block}
+.folio .tile.wide{grid-column:span 3}
+.folio .tile .media{aspect-ratio:4/3;margin-bottom:12px}
+.folio .tile.wide .media{aspect-ratio:16/9}
+.folio h3{font-family:"Playfair Display",serif;font-size:1.15rem;font-weight:600}
+.folio .meta{font-family:"DM Mono",monospace;font-size:.74rem;color:var(--ink-soft);display:flex;gap:10px;align-items:center;margin-top:6px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 40px}
+
+/* Magazine list */
+.articles{list-style:none;border-top:1px solid var(--line)}
+.articles li{border-bottom:1px solid var(--line)}
+.articles a{display:grid;grid-template-columns:140px 1fr auto;gap:28px;align-items:baseline;padding:26px 4px;transition:background .15s}
+.articles a:hover{background:#fff}
+.articles .date{font-family:"DM Mono",monospace;font-size:.78rem;color:var(--ink-soft)}
+.articles h3{font-family:"Playfair Display",serif;font-weight:600;font-size:1.35rem}
+.articles p{font-size:.92rem;color:var(--ink-soft);margin-top:4px;max-width:60ch}
+
+/* CTA + footer */
+.cta{background:var(--ink);color:var(--paper);padding:80px 0;text-align:center}
+.cta h2{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:12px}
+.cta h2 em{color:var(--saffron)}
+.cta p{color:rgba(251,247,239,.65);margin-bottom:32px}
+.cta .btn{background:var(--saffron);color:var(--ink)}
+.cta .btn:hover{background:var(--paper)}
+footer.site{padding:56px 0 40px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.foot-grid h4{font-size:.8rem;font-family:"DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+.foot-grid ul{list-style:none;font-size:.92rem;display:grid;gap:8px}
+.foot-grid a:hover{color:var(--saffron-deep)}
+.foot-base{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.84rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:24px}
+.newsletter{display:flex;gap:10px;margin-top:14px;max-width:360px}
+.newsletter input{flex:1;padding:11px 14px;font:inherit;font-size:.9rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* Responsive */
+@media (max-width:920px){
+  .nav-links{display:none}
+  .split{grid-template-columns:1fr}
+  .split-col{padding:32px 0}
+  .split-col + .split-col{border-left:0;border-top:1px solid var(--line-strong);padding-left:0}
+  .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr 1fr}
+  .folio{grid-template-columns:1fr 1fr}
+  .folio .tile,.folio .tile.wide{grid-column:span 1}
+  .beliefs li{grid-template-columns:1fr;gap:8px}
+  .articles a{grid-template-columns:1fr;gap:6px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid.c2,.grid.c3,.grid.c4,.folio{grid-template-columns:1fr}
+}
+
+/* ---------- Additions: FAB, stats, estimator, testimonials, compare, FAQ ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(36,32,26,.25);transition:transform .15s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:28px;height:28px;fill:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"DM Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.quickest{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding:18px;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff;align-items:end}
+.quickest .field{margin:0;flex:1;min-width:180px}
+.est{background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius);padding:36px}
+.est .seg{display:flex;flex-wrap:wrap;gap:8px}
+.est .seg button{font:inherit;font-size:.85rem;font-weight:500;padding:9px 16px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;cursor:pointer;color:var(--ink)}
+.est .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.est label.step{display:block;font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron-deep);margin:26px 0 12px}
+.est label.step:first-child{margin-top:0}
+.est input[type=range]{width:100%;accent-color:var(--saffron-deep)}
+.est .size-val{font-family:"DM Mono",monospace;font-size:.95rem;margin-top:6px}
+.est .out{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.est .out .num{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.4rem,2.6vw,2rem)}
+.est .out .lbl{font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.est .fine{font-size:.8rem;color:var(--ink-soft);margin-top:18px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.quote{border-top:2px solid var(--saffron);padding-top:18px}
+.quote blockquote{font-family:"Playfair Display",serif;font-size:1.12rem;line-height:1.5;font-style:italic}
+.quote .who{margin-top:14px;font-size:.88rem;font-weight:600}
+.quote .meta{font-family:"DM Mono",monospace;font-size:.74rem;color:var(--ink-soft)}
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.compare article{border:1px solid var(--line-strong);border-radius:var(--radius);padding:26px;background:#fff}
+.compare article.hero-col{background:var(--ink);color:var(--paper);position:relative}
+.compare article.hero-col .badge{position:absolute;top:-12px;left:24px;background:var(--saffron);color:var(--ink);font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.compare h3{font-family:"Playfair Display",serif;font-size:1.15rem;margin-bottom:14px}
+.compare ul{list-style:none;display:grid;gap:10px;font-size:.9rem}
+.compare li{display:flex;gap:10px}
+.compare li::before{content:"—";color:var(--saffron);flex:none}
+.compare .hero-col li::before{content:"✓";color:var(--saffron)}
+.compare .hero-col ul{color:rgba(251,247,239,.85)}
+.baft{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:var(--radius);overflow:hidden}
+.baft .ph{min-height:260px}
+.faq details{border-top:1px solid var(--line);padding:18px 4px}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:"DM Mono",monospace;color:var(--saffron-deep)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--ink-soft);font-size:.94rem;max-width:62ch}
+@media (max-width:920px){.quotes,.est .out,.baft{grid-template-columns:1fr}.compare{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Ander Baher — home"><img src="assets/ab-logo.png" srcset="assets/ab-logo-2x.png 2x" alt="Ander Baher" style="height:44px;width:auto;display:block"></a>
+<nav class="nav-links" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="magazine.html">Magazine</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<a class="btn" href="book-consultation.html">Book a consultation</a>
+</div></header>
+<main>
+
+<section class="page-head" style="border-bottom:0;padding-bottom:0">
+  <div class="wrap">
+    <p class="eyebrow">AI-powered design &amp; build &middot; Bangalore &amp; Mumbai</p>
+    <h1 class="display">Spaces that breathe — <em>inside</em> and <em>out</em>.</h1>
+    <p class="lede">India's first AI-powered design and build platform. From concept to completion — interiors, landscapes, architecture and construction. Seamless. Efficient. Unmistakably considered.</p>
+    <div class="quickest">
+      <div class="field"><label for="q-service">What are you looking for?</label>
+        <select id="q-service"><option>Home Interiors</option><option>Office Interiors</option><option>Landscape &amp; Garden</option><option>Balcony or Terrace</option><option>Architecture &amp; Construction</option></select></div>
+      <div class="field"><label for="q-city">City</label>
+        <select id="q-city"><option>Bangalore</option><option>Mumbai</option></select></div>
+      <a class="btn" href="book-consultation.html" style="height:46px">Get instant estimate</a>
+    </div>
+  </div>
+</section>
+<section class="wrap" style="padding-top:40px">
+  <div class="media" style="aspect-ratio:21/9"><img src="https://anderbaher-rekindle.lovable.app/assets/hero-living-room-DBT0PisX.jpg" alt="A plant-filled living room opening onto a balcony" loading="lazy" onerror="this.outerHTML='&lt;div class=ph&gt;Hero — living room&lt;/div&gt;'"></div>
+  <div class="stats" style="margin-top:40px">
+    <span>50+ projects delivered</span><span>Mumbai &amp; Bangalore</span><span>AI-assisted design process</span><span>&#8377;1,000 site visit</span><span>Rated &#9733; 5 by clients</span>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <p class="eyebrow">What we offer</p>
+  <h2>The name is the promise: <em>ander</em> means inside, <em>baher</em> means outside.</h2>
+  <div class="split">
+    <div class="split-col" data-side="in">
+      <p class="split-word">Ander</p><p class="meaning">&#2309;&#2306;&#2342;&#2352; &middot; inside</p>
+      <ul class="index">
+        <li><a href="home-interiors.html">Home Interiors <span class="from">from 5% of project</span></a></li>
+        <li><a href="office-interiors.html">Office Interiors <span class="from">from 10% of project</span></a></li>
+        <li><a href="popup-retail.html">Pop-up &amp; Retail <span class="from">on request</span></a></li>
+      </ul>
+    </div>
+    <div class="split-col" data-side="out">
+      <p class="split-word">Baher</p><p class="meaning">&#2348;&#2366;&#2361;&#2352; &middot; outside</p>
+      <ul class="index">
+        <li><a href="landscape-design.html">Landscape Design <span class="from">&#8377;35 / sq.ft</span></a></li>
+        <li><a href="balconies.html">Balconies <span class="from">site visit &#8377;1,000</span></a></li>
+        <li><a href="terraces.html">Terraces <span class="from">consult &#8377;3,000</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band-out" id="how-it-works">
+  <div class="sec wrap">
+    <p class="eyebrow">How our platform works</p>
+    <h2>From brief to handover — powered by AI.</h2>
+    <div class="grid c3">
+      <article class="reveal"><span class="tag">01</span><h3 class="serif" style="margin:12px 0 6px;font-size:1.15rem">Brief in minutes</h3><p style="color:var(--ink-soft);font-size:.92rem">Answer 8 questions about your space, style and budget. Our AI generates a personalised design brief instantly.</p></article>
+      <article class="reveal"><span class="tag">02</span><h3 class="serif" style="margin:12px 0 6px;font-size:1.15rem">AI-matched designer</h3><p style="color:var(--ink-soft);font-size:.92rem">You're paired with the right specialist from our network based on your brief, location and project type.</p></article>
+      <article class="reveal"><span class="tag">03</span><h3 class="serif" style="margin:12px 0 6px;font-size:1.15rem">3D walkthrough</h3><p style="color:var(--ink-soft);font-size:.92rem">Visualise your space before a single rupee is spent on execution. Revisions included.</p></article>
+      <article class="reveal"><span class="tag">04</span><h3 class="serif" style="margin:12px 0 6px;font-size:1.15rem">Smart material sourcing</h3><p style="color:var(--ink-soft);font-size:.92rem">Our platform recommends and sources materials — eco-friendly, in-budget, available in your city.</p></article>
+      <article class="reveal"><span class="tag">05</span><h3 class="serif" style="margin:12px 0 6px;font-size:1.15rem">Contractor coordination</h3><p style="color:var(--ink-soft);font-size:.92rem">We manage vendors, timelines and quality checks through our platform so you never chase anyone.</p></article>
+      <article class="reveal"><span class="tag">06</span><h3 class="serif" style="margin:12px 0 6px;font-size:1.15rem">Handover + aftercare</h3><p style="color:var(--ink-soft);font-size:.92rem">Walk into your finished space. Post-project support is built in, not an add-on.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="estimator">
+  <p class="eyebrow">Instant estimator</p>
+  <h2>What will your project cost?</h2>
+  <p class="lede" style="margin-bottom:32px">Get a ballpark in 30 seconds. No login. No sales call.</p>
+  <div class="est">
+    <label class="step">01 &middot; Project type</label>
+    <div class="seg" id="est-type" role="group" aria-label="Project type">
+      <button aria-pressed="true" data-k="home">Home Interiors</button>
+      <button aria-pressed="false" data-k="office">Office</button>
+      <button aria-pressed="false" data-k="landscape">Landscape</button>
+      <button aria-pressed="false" data-k="balcony">Balcony</button>
+      <button aria-pressed="false" data-k="terrace">Terrace</button>
+      <button aria-pressed="false" data-k="fullbuild">Full Build</button>
+    </div>
+    <label class="step" for="est-size">02 &middot; Size</label>
+    <input type="range" id="est-size" min="100" max="6000" step="50" value="1200">
+    <p class="size-val"><span id="est-size-val">1,200</span> sq.ft</p>
+    <label class="step">03 &middot; Scope</label>
+    <div class="seg" id="est-scope" role="group" aria-label="Scope">
+      <button aria-pressed="false" data-k="basic">Basic</button>
+      <button aria-pressed="true" data-k="standard">Standard</button>
+      <button aria-pressed="false" data-k="premium">Premium</button>
+    </div>
+    <div class="out">
+      <div><p class="lbl">Estimated cost</p><p class="num" id="est-cost">&#8377;14.4 L &ndash; &#8377;21.6 L</p></div>
+      <div><p class="lbl">Estimated timeline</p><p class="num" id="est-time">6&ndash;10 weeks</p></div>
+    </div>
+    <p class="fine">These are indicative ranges. Our AI brief process gives you a precise quote after your consultation.</p>
+    <div style="margin-top:20px"><a class="btn" href="book-consultation.html">Book a detailed consultation</a></div>
+  </div>
+</section>
+
+<section class="band-out"><div class="sec wrap">
+  <p class="eyebrow">Kind words</p>
+  <h2>What clients say.</h2>
+  <div class="stats" style="border:0;padding:0 0 32px">
+    <span>4 cities</span><span>50+ happy clients</span><span>&#9733; 5 average rating</span>
+  </div>
+  <div class="quotes"><figure class="quote reveal"><blockquote>&ldquo;I really appreciate Ander Baher's efforts. I have seen your intent to meet our requirements. All the ground work and long days on site have not gone unnoticed. Thank you!&rdquo;</blockquote>
+<figcaption><p class="who">Dr Ruchi</p><p class="meta">Bangalore, 2024 · Home interiors · 3BHK</p></figcaption></figure><figure class="quote reveal"><blockquote>&ldquo;We chose Ander Baher for our balcony and were not disappointed. From initial discussion to the 3D presentation and execution, they were extremely professional.&rdquo;</blockquote>
+<figcaption><p class="who">Aashay Dhawal</p><p class="meta">Bangalore, 2024 · Balcony redesign</p></figcaption></figure><figure class="quote reveal"><blockquote>&ldquo;Your creativity, expertise and attention to detail truly exceeded our expectations. The salon's new look is remarkable — clients and staff have not stopped complimenting it.&rdquo;</blockquote>
+<figcaption><p class="who">Dina Anklesaria Gadialy</p><p class="meta">Mumbai, 2025 · Salon interiors</p></figcaption></figure><figure class="quote reveal"><blockquote>&ldquo;We whole-heartedly appreciate your timely and good work.&rdquo;</blockquote>
+<figcaption><p class="who">Dr Anantha Padmanabha</p><p class="meta">Bangalore, 2024 · Home interiors · Villa</p></figcaption></figure></div>
+  <div class="grid c2" style="margin-top:48px;gap:40px;align-items:center">
+    <div class="baft"><div class="ph">Before — photo slot</div><div class="ph green">After — photo slot</div></div>
+    <figure class="quote"><blockquote>&ldquo;Our home feels lighter, calmer and unmistakably ours. The AI brief made the entire planning phase effortless.&rdquo;</blockquote>
+    <figcaption><p class="who">The Mehta Residence</p><p class="meta">Mumbai, 2025 &middot; Home interiors &middot; 4BHK transformation</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec wrap">
+  <p class="eyebrow">Why Ander Baher</p>
+  <h2>Not your typical design firm.</h2>
+  <div class="compare">
+    <article class="reveal"><h3>Traditional designer</h3><ul>
+      <li>Months of back-and-forth</li><li>No visibility into costs until late</li>
+      <li>You manage contractors yourself</li><li>No technology, all manual</li></ul></article>
+    <article class="reveal hero-col"><span class="badge">Recommended</span><h3>Ander Baher platform</h3><ul>
+      <li>Brief to 3D design in days</li><li>AI-generated cost estimate upfront</li>
+      <li>Platform manages execution end-to-end</li><li>AI tools, automation, real-time tracking</li></ul></article>
+    <article class="reveal"><h3>Large aggregator platforms</h3><ul>
+      <li>Volume-focused, less personal</li><li>Cookie-cutter design packages</li>
+      <li>Long queues and standardised outcomes</li><li>Limited outdoor and landscape scope</li></ul></article>
+  </div>
+</section>
+
+<section class="band-out"><div class="sec wrap">
+  <p class="eyebrow">Built on intelligent technology</p>
+  <h2>AI at every stage of design and build.</h2>
+  <div class="grid c2">
+    <article class="reveal" style="border-top:2px solid var(--ink);padding-top:20px"><h3 style="font-weight:600;font-size:1.05rem;margin-bottom:8px">AI design brief</h3><p style="font-size:.94rem;color:var(--ink-soft)">8 questions generate a full project brief, style direction and budget breakdown automatically.</p></article>
+    <article class="reveal" style="border-top:2px solid var(--ink);padding-top:20px"><h3 style="font-weight:600;font-size:1.05rem;margin-bottom:8px">Smart material matching</h3><p style="font-size:.94rem;color:var(--ink-soft)">Eco-friendly, locally sourced materials recommended based on your brief and budget.</p></article>
+    <article class="reveal" style="border-top:2px solid var(--ink);padding-top:20px"><h3 style="font-weight:600;font-size:1.05rem;margin-bottom:8px">Automated project tracking</h3><p style="font-size:.94rem;color:var(--ink-soft)">Milestone alerts, contractor coordination and timeline management without manual follow-up.</p></article>
+    <article class="reveal" style="border-top:2px solid var(--ink);padding-top:20px"><h3 style="font-weight:600;font-size:1.05rem;margin-bottom:8px">Trend intelligence</h3><p style="font-size:.94rem;color:var(--ink-soft)">Our platform monitors global design publications daily and surfaces what's relevant for your space.</p></article>
+  </div>
+</div></section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to transform your space — <em>inside</em> or <em>out</em>?</h2>
+    <p>Tell us a little about your home or office. We'll get back within one working day.</p>
+    <a class="btn" href="book-consultation.html">Book a consultation</a>
+  </div>
+</section>
+
+</main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div>
+  <img src="assets/ab-logo.png" srcset="assets/ab-logo-2x.png 2x" alt="Ander Baher" style="height:52px;width:auto;display:block">
+  <p style="color:var(--ink-soft);font-size:.92rem;max-width:38ch;margin-top:10px">A tech-enabled design and build platform delivering interiors, landscapes and construction across Mumbai and Bangalore — powered by AI, built for people.</p>
+  <h4 style="margin-top:24px">The Trend Letter</h4>
+  <div class="newsletter"><input type="email" placeholder="you@example.com" aria-label="Email for newsletter"><button class="btn">Subscribe</button></div>
+</div>
+<div><h4>Explore</h4><ul>
+  <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+  <li><a href="magazine.html">Magazine</a></li><li><a href="shop.html">Shop</a></li>
+  <li><a href="about.html">About</a></li><li><a href="book-consultation.html">Book a consultation</a></li>
+</ul></div>
+<div><h4>Contact</h4><ul>
+  <li><a href="mailto:care@anderbaher.com">care@anderbaher.com</a></li>
+  <li><a href="tel:+919845373677">+91 98453 73677</a></li>
+  <li><a href="https://wa.me/919845373677">WhatsApp us</a></li>
+  <li>Bangalore &middot; Mumbai</li>
+</ul></div>
+</div>
+<div class="foot-base">
+  <span>&copy; 2026 Ander Baher &middot; Ander Baher Urban Services</span>
+  <span><a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="terms.html">Terms</a></span>
+</div>
+</div></footer>
+<a class="fab" href="https://wa.me/919845373677?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20design%20project%20with%20Ander%20Baher." aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9C30 8.3 22.6 3 16 3zm6.9 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.5-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.4 2.8 1.8 3.2 2 .4.2.6.2.9-.1.2-.3 1-1.2 1.3-1.6.3-.4.5-.3.9-.2.4.1 2.2 1 2.6 1.2.4.2.6.3.7.5.1.2.1.9-.2 1.7z"/></svg></a>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);} }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else { document.querySelectorAll('.reveal').forEach(el => el.classList.add('on')); }
+</script>
+<script>
+const RATES = {
+  home:      {basic:[700,1100],  standard:[1200,1800], premium:[2000,3200]},
+  office:    {basic:[900,1400],  standard:[1500,2200], premium:[2400,3800]},
+  landscape: {basic:[150,300],   standard:[300,550],   premium:[600,1100]},
+  balcony:   {basic:[800,1400],  standard:[1500,2400], premium:[2500,4000]},
+  terrace:   {basic:[500,900],   standard:[900,1500],  premium:[1600,2600]},
+  fullbuild: {basic:[1800,2400], standard:[2500,3500], premium:[3800,6000]}
+};
+const WEEKS = {
+  home:{basic:'4\u20138 weeks',standard:'6\u201310 weeks',premium:'10\u201316 weeks'},
+  office:{basic:'4\u20138 weeks',standard:'6\u201312 weeks',premium:'10\u201318 weeks'},
+  landscape:{basic:'3\u20136 weeks',standard:'4\u20138 weeks',premium:'8\u201312 weeks'},
+  balcony:{basic:'1\u20132 weeks',standard:'2\u20134 weeks',premium:'3\u20136 weeks'},
+  terrace:{basic:'3\u20136 weeks',standard:'4\u20138 weeks',premium:'6\u201312 weeks'},
+  fullbuild:{basic:'16\u201328 weeks',standard:'24\u201340 weeks',premium:'36\u201360 weeks'}
+};
+let type='home', scope='standard';
+const sizeEl=document.getElementById('est-size');
+function fmt(v){
+  if(v>=1e7) return '\u20B9'+(v/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr';
+  if(v>=1e5) return '\u20B9'+(v/1e5).toFixed(1).replace(/\.0$/,'')+' L';
+  return '\u20B9'+v.toLocaleString('en-IN');
+}
+function calc(){
+  const sq=+sizeEl.value, r=RATES[type][scope];
+  document.getElementById('est-size-val').textContent=sq.toLocaleString('en-IN');
+  document.getElementById('est-cost').textContent=fmt(sq*r[0])+' \u2013 '+fmt(sq*r[1]);
+  document.getElementById('est-time').textContent=WEEKS[type][scope];
+}
+function seg(id, cb){
+  document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); cb(b.dataset.k); calc();
+  }));
+}
+seg('est-type',k=>type=k); seg('est-scope',k=>scope=k);
+sizeEl.addEventListener('input',calc); calc();
+</script>
+</body>
+</html>
