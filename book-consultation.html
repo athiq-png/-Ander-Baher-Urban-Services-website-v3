@@ -216,8 +216,9 @@ footer.site{padding:56px 0 40px;border-top:1px solid var(--line)}
       </div>
       <div class="field"><label for="f-about">About the space</label>
         <textarea id="f-about" rows="5" placeholder="e.g. A 2BHK in Indiranagar with a west-facing balcony. We want it calm, green, and easy to keep."></textarea></div>
-      <button class="btn" type="button">Send enquiry</button>
-      <p class="hint" style="margin-top:12px">By sending, you agree to our privacy policy. Your details are used only to respond to this enquiry (DPDP Act 2023).</p>
+      <button class="btn" type="button" id="f-submit">Send enquiry</button>
+      <p class="hint" id="f-status" role="status" aria-live="polite" style="margin-top:12px"></p>
+      <p class="hint">By sending, you agree to our privacy policy. Your details are used only to respond to this enquiry (DPDP Act 2023).</p>
     </div>
     <aside>
       <div class="rule-head"><p class="eyebrow">What it costs to start</p></div>
@@ -269,11 +270,64 @@ footer.site{padding:56px 0 40px;border-top:1px solid var(--line)}
   <span><a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="terms.html">Terms</a></span>
 </div>
 </div></footer>
+<script src="assets/leads.js"></script>
 <script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);} }), {threshold:.12});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 } else { document.querySelectorAll('.reveal').forEach(el => el.classList.add('on')); }
+</script>
+<script>
+(function () {
+  const btn = document.getElementById('f-submit');
+  const status = document.getElementById('f-status');
+  const serviceEl = document.getElementById('f-service');
+  const nameEl = document.getElementById('f-name');
+  const cityEl = document.getElementById('f-city');
+  const emailEl = document.getElementById('f-email');
+  const phoneEl = document.getElementById('f-phone');
+  const aboutEl = document.getElementById('f-about');
+
+  function setStatus(msg, isError) {
+    status.textContent = msg;
+    status.style.color = isError ? '#B3261E' : '';
+  }
+
+  btn.addEventListener('click', function () {
+    const name = nameEl.value.trim();
+    const email = emailEl.value.trim();
+    const phone = phoneEl.value.trim();
+
+    if (!name) { setStatus('Please add your name.', true); nameEl.focus(); return; }
+    if (!phone && !email) { setStatus('Please add a phone number or email.', true); phoneEl.focus(); return; }
+    if (email && !window.AnderBaherLeads.isValidEmail(email)) { setStatus('That email looks incorrect.', true); emailEl.focus(); return; }
+
+    const side = document.querySelector('input[name="side"]:checked');
+
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.textContent = 'Sending…';
+    setStatus('');
+
+    window.AnderBaherLeads.insertRow('leads', {
+      name: name,
+      email: email || null,
+      phone: phone || null,
+      city: cityEl.value,
+      service: serviceEl.value,
+      message: (side ? '[' + side.value + '] ' : '') + aboutEl.value.trim(),
+      source: 'book-consultation'
+    }).then(function () {
+      setStatus("Thank you — we'll be in touch within one working day.");
+      nameEl.value = ''; emailEl.value = ''; phoneEl.value = ''; aboutEl.value = '';
+    }).catch(function () {
+      setStatus('Something went wrong. Please WhatsApp or email us instead.', true);
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = original;
+    });
+  });
+})();
 </script>
 
 <a class="fab" href="https://wa.me/919845373677?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20design%20project%20with%20Ander%20Baher." aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">
