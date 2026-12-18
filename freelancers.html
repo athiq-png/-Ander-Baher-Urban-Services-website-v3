@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancer Network — Ander Baher</title>
+<meta name="description" content="Verified architects, 3D artists, draftsmen and craftsmen from the Ander Baher freelancer network. KYC-checked, under agreement, rated on delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7EF;
+  --paper-out:#F1F0E3;
+  --ink:#24201A;
+  --ink-soft:#6A6258;
+  --saffron:#D9831A;
+  --saffron-deep:#B96B0D;
+  --leaf:#70AD46;
+  --leaf-deep:#4E7A2F;
+  --line:rgba(36,32,26,.16);
+  --line-strong:rgba(36,32,26,.32);
+  --radius:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--saffron-deep);outline-offset:3px;border-radius:var(--radius)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:"Playfair Display",serif;font-weight:700;font-size:1.25rem;white-space:nowrap}
+.brand em{font-style:italic;color:var(--saffron-deep)}
+.nav-links{display:flex;gap:24px;font-size:.875rem;font-weight:500;color:var(--ink-soft)}
+.nav-links a{padding:4px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink);border-bottom-color:var(--saffron)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;padding:10px 20px;border-radius:var(--radius);background:var(--ink);color:var(--paper);transition:background .15s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--saffron-deep)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* Page head */
+.page-head{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:"DM Mono",monospace;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron-deep)}
+.page-head h1,h1.display{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.12;letter-spacing:-.01em;max-width:22ch;margin:18px 0 14px}
+h1 em,h2 em{font-style:italic;color:var(--saffron-deep)}
+.lede{max-width:54ch;color:var(--ink-soft);font-size:1.05rem}
+
+/* Tags: the in/out language */
+.tag{font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-soft);display:inline-block}
+.tag.in{color:var(--saffron-deep);border-color:var(--saffron)}
+.tag.out{color:var(--leaf-deep);border-color:var(--leaf)}
+.price{font-family:"DM Mono",monospace;font-size:.82rem;color:var(--saffron-deep)}
+
+/* Media + placeholders */
+.media{position:relative;overflow:hidden;border-radius:var(--radius);background:#E8DCC6}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+a:hover .media img,.card:hover .media img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.media img{transition:none!important;transform:none!important}}
+.ph{width:100%;height:100%;min-height:200px;background:repeating-linear-gradient(-45deg,rgba(36,32,26,.05) 0 2px,transparent 2px 14px),linear-gradient(150deg,#E8DCC6,#D9CBAE);display:flex;align-items:flex-end;padding:16px;font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ph.green{background:repeating-linear-gradient(-45deg,rgba(36,32,26,.05) 0 2px,transparent 2px 14px),linear-gradient(150deg,#D7DCC3,#BFC9A8)}
+
+/* Section heads */
+.sec{padding:72px 0}
+.sec h2{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.7rem,3vw,2.4rem);margin:14px 0 36px;max-width:26ch}
+.rule-head{display:flex;align-items:center;gap:16px}
+.rule-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.band-out{background:var(--paper-out);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* Cards */
+.grid{display:grid;gap:32px}
+.grid.c2{grid-template-columns:1fr 1fr}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.card .media{aspect-ratio:4/3;margin-bottom:14px}
+.card h3{font-family:"Playfair Display",serif;font-weight:600;font-size:1.2rem;line-height:1.25}
+.card .meta{font-family:"DM Mono",monospace;font-size:.76rem;color:var(--ink-soft);margin-top:4px}
+.card p.desc{font-size:.92rem;color:var(--ink-soft);margin-top:6px}
+
+/* Index list (hero split style) */
+.index{list-style:none}
+.index li{border-top:1px solid var(--line)}
+.index li:last-child{border-bottom:1px solid var(--line)}
+.index a,.index .row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 4px;font-weight:500;transition:padding-left .18s,color .18s}
+.index a:hover{padding-left:14px;color:var(--saffron-deep)}
+.index .from{font-family:"DM Mono",monospace;font-size:.78rem;color:var(--ink-soft);white-space:nowrap}
+
+/* Split */
+.split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.split-col{padding:36px 40px 44px 0}
+.split-col + .split-col{border-left:1px solid var(--line-strong);padding-left:40px;padding-right:0}
+.split-word{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1}
+.split-col .meaning{font-family:"DM Mono",monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+.split-col[data-side="in"] .split-word{color:var(--saffron-deep)}
+.split-col[data-side="out"] .split-word{color:var(--leaf-deep)}
+.split-col[data-side="out"] .index a:hover{color:var(--leaf-deep)}
+
+/* Forms */
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--saffron);outline-offset:0;border-color:var(--saffron)}
+.field .hint{font-size:.8rem;color:var(--ink-soft);margin-top:5px}
+.choice{display:flex;flex-wrap:wrap;gap:10px}
+.choice label{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:500;cursor:pointer}
+.choice input{accent-color:var(--saffron-deep)}
+.choice label:has(input:checked){border-color:var(--saffron-deep);background:#fff}
+
+/* Manifesto / beliefs */
+.beliefs{counter-reset:b;list-style:none;border-top:1px solid var(--line)}
+.beliefs li{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.beliefs h3{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:1.25rem}
+.beliefs p{color:var(--ink-soft);max-width:56ch}
+
+/* Portfolio tiles */
+.folio{display:grid;grid-template-columns:repeat(6,1fr);gap:28px}
+.folio .tile{grid-column:span 2;display:block}
+.folio .tile.wide{grid-column:span 3}
+.folio .tile .media{aspect-ratio:4/3;margin-bottom:12px}
+.folio .tile.wide .media{aspect-ratio:16/9}
+.folio h3{font-family:"Playfair Display",serif;font-size:1.15rem;font-weight:600}
+.folio .meta{font-family:"DM Mono",monospace;font-size:.74rem;color:var(--ink-soft);display:flex;gap:10px;align-items:center;margin-top:6px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 40px}
+
+/* Magazine list */
+.articles{list-style:none;border-top:1px solid var(--line)}
+.articles li{border-bottom:1px solid var(--line)}
+.articles a{display:grid;grid-template-columns:140px 1fr auto;gap:28px;align-items:baseline;padding:26px 4px;transition:background .15s}
+.articles a:hover{background:#fff}
+.articles .date{font-family:"DM Mono",monospace;font-size:.78rem;color:var(--ink-soft)}
+.articles h3{font-family:"Playfair Display",serif;font-weight:600;font-size:1.35rem}
+.articles p{font-size:.92rem;color:var(--ink-soft);margin-top:4px;max-width:60ch}
+
+/* CTA + footer */
+.cta{background:var(--ink);color:var(--paper);padding:80px 0;text-align:center}
+.cta h2{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:12px}
+.cta h2 em{color:var(--saffron)}
+.cta p{color:rgba(251,247,239,.65);margin-bottom:32px}
+.cta .btn{background:var(--saffron);color:var(--ink)}
+.cta .btn:hover{background:var(--paper)}
+footer.site{padding:56px 0 40px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.foot-grid h4{font-size:.8rem;font-family:"DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+.foot-grid ul{list-style:none;font-size:.92rem;display:grid;gap:8px}
+.foot-grid a:hover{color:var(--saffron-deep)}
+.foot-base{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:.84rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:24px}
+.newsletter{display:flex;gap:10px;margin-top:14px;max-width:360px}
+.newsletter input{flex:1;padding:11px 14px;font:inherit;font-size:.9rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* Responsive */
+@media (max-width:920px){
+  .nav-links{display:none}
+  .split{grid-template-columns:1fr}
+  .split-col{padding:32px 0}
+  .split-col + .split-col{border-left:0;border-top:1px solid var(--line-strong);padding-left:0}
+  .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr 1fr}
+  .folio{grid-template-columns:1fr 1fr}
+  .folio .tile,.folio .tile.wide{grid-column:span 1}
+  .beliefs li{grid-template-columns:1fr;gap:8px}
+  .articles a{grid-template-columns:1fr;gap:6px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid.c2,.grid.c3,.grid.c4,.folio{grid-template-columns:1fr}
+}
+
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(36,32,26,.25);transition:transform .15s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:28px;height:28px;fill:#fff}
+.pilot-note{margin-top:22px;font-size:.85rem;color:var(--ink-soft);border-left:2px solid var(--saffron);padding-left:12px;max-width:60ch}
+.trust{padding:40px 0 8px}
+.trust-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust-list p{font-size:.88rem;color:var(--ink-soft);margin-top:8px}
+.badge{font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-soft);display:inline-block;white-space:nowrap}
+.badge.ok{color:var(--leaf-deep);border-color:var(--leaf);background:#fff}
+.badge.ok::before{content:"\2713  "}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:16px;align-items:end;margin:24px 0 8px}
+.toolbar .field{margin:0}
+.check{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;padding-bottom:12px;white-space:nowrap}
+.check input{accent-color:var(--saffron-deep);width:16px;height:16px}
+.count{font-size:.78rem;color:var(--ink-soft);margin:8px 0 24px}
+.fl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.fl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column}
+.fl .works{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:16/10}
+.fl .works .ph{min-height:0;padding:8px;font-size:.6rem}
+.fl .works .ph:first-child{grid-row:span 2}
+.fl-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fl-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fl h3{font-family:"Playfair Display",serif;font-weight:600;font-size:1.2rem;line-height:1.2}
+.fl .role{font-size:.86rem;color:var(--ink-soft)}
+.avail{font-family:"DM Mono",monospace;font-size:.68rem;white-space:nowrap}
+.avail.yes{color:var(--leaf-deep)}.avail.no{color:var(--ink-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.stats div{text-align:center}
+.stats b{display:block;font-family:"DM Mono",monospace;font-size:.95rem}
+.stats span{font-size:.7rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.skills span{font-size:.76rem;background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.fl-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.fl-actions .btn{flex:1;justify-content:center;padding:9px 12px}
+.btn[aria-pressed="true"]{background:var(--saffron-deep);color:var(--paper);border-color:var(--saffron-deep)}
+.shortlist{position:sticky;bottom:16px;margin-top:32px;background:var(--ink);color:var(--paper);padding:14px 18px;border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.shortlist .btn{background:var(--saffron);color:var(--ink)}
+dialog{border:0;border-radius:var(--radius);padding:0;max-width:760px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(36,32,26,.55)}
+.dlg{padding:28px}
+.dlg h2{font-family:"Playfair Display",serif;font-weight:600;font-size:1.8rem}
+.dlg .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.dlg .gal .ph{min-height:120px;font-size:.6rem;padding:8px}
+.dlg dl{display:grid;grid-template-columns:160px 1fr;gap:8px 16px;font-size:.92rem;margin:16px 0}
+.dlg dt{color:var(--ink-soft)}
+.dlg .close{float:right}
+.locked{grid-column:1/-1;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:repeating-linear-gradient(-45deg,rgba(36,32,26,.05) 0 2px,transparent 2px 14px),var(--paper-out);color:var(--ink-soft);font-size:.86rem;min-height:140px;padding:12px}
+.locked small{font-family:"DM Mono",monospace;font-size:.68rem}
+.dlg .gal .locked{grid-column:1/-1}
+.btn.req{width:100%;justify-content:center;padding:9px 12px}
+.btn.req:disabled{opacity:.6;cursor:default}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:32px}
+.steps li{counter-increment:s;border-top:1px solid var(--line-strong);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:"0" counter(s);font-family:"DM Mono",monospace;color:var(--saffron-deep);font-size:.8rem}
+.steps span{color:var(--ink-soft);font-size:.9rem}
+@media (max-width:920px){.trust-list,.steps{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr 1fr}.fl-grid{grid-template-columns:1fr 1fr}.dlg dl{grid-template-columns:1fr}}
+@media (max-width:560px){.trust-list,.steps,.toolbar,.fl-grid{grid-template-columns:1fr}.dlg .gal{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Ander Baher — home"><img src="assets/ab-logo.png" srcset="assets/ab-logo-2x.png 2x" alt="Ander Baher" style="height:44px;width:auto;display:block"></a>
+<nav class="nav-links" aria-label="Primary"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="magazine.html">Magazine</a><a href="shop.html">Shop</a><a href="freelancers.html" aria-current="page">Freelancers</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<a class="btn" href="book-consultation.html">Book a consultation</a>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Freelancer network &middot; Pilot</p>
+  <h1>Verified designers, <em>ready to build.</em></h1>
+  <p class="lede">Architects, 3D artists, draftsmen and craftsmen vetted by Ander Baher. Every profile is KYC-checked, signed to our freelancer agreement, and rated on real delivery.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+    <a class="btn" href="#directory">Browse freelancers</a>
+    <a class="btn ghost" href="#join">Join as a freelancer</a>
+  </div>
+  <p class="pilot-note">Pilot preview: the profiles below are <strong>samples</strong>. Real profiles go live only after each freelancer approves theirs. Portfolios are hidden unless the freelancer makes them public; companies can request access, and the freelancer decides.</p>
+</div></section>
+
+<section class="sec wrap trust" aria-label="How we verify">
+  <ul class="trust-list">
+    <li><span class="badge ok">KYC verified</span><p>PAN, ID and bank proof checked before any work.</p></li>
+    <li><span class="badge ok">Agreement signed</span><p>Stage payments, file ownership with the client, delay terms.</p></li>
+    <li><span class="badge ok">Conflict declared</span><p>Any other job is declared in writing.</p></li>
+    <li><span class="badge">On-time %</span><p>Measured from stage due dates in ABOS, not self-reported.</p></li>
+  </ul>
+</section>
+
+<section class="sec wrap" id="directory" style="padding-top:24px">
+  <div class="rule-head"><p class="eyebrow">Directory</p></div>
+  <div class="toolbar">
+    <div class="field"><label for="q">Search</label><input id="q" type="search" placeholder="Name, skill or software"></div>
+    <div class="field"><label for="role">Role</label><select id="role"><option value="">All roles</option></select></div>
+    <div class="field"><label for="city">City</label><select id="city"><option value="">All cities</option></select></div>
+    <div class="field"><label for="sort">Sort</label><select id="sort"><option value="ontime">On-time delivery</option><option value="rating">Rating</option><option value="projects">Projects done</option><option value="rate">Rate: low to high</option></select></div>
+    <label class="check"><input type="checkbox" id="avail"> Available now</label>
+  </div>
+  <p class="count mono" id="count" aria-live="polite"></p>
+  <div class="fl-grid" id="grid"></div>
+
+  <aside class="shortlist" id="shortlist" hidden>
+    <div><strong>Shortlist</strong> <span id="sl-names"></span></div>
+    <a class="btn" id="sl-send" href="#">Request these freelancers</a>
+  </aside>
+</section>
+
+<dialog id="profile" aria-labelledby="p-name"><div class="dlg" id="p-body"></div></dialog>
+
+<section class="sec band-out" id="companies"><div class="wrap">
+  <p class="eyebrow">For companies</p>
+  <h2>Post a project. <em>We handle the trust.</em></h2>
+  <ol class="steps">
+    <li><strong>Post your brief</strong><span>Scope, stages, deadlines and budget.</span></li>
+    <li><strong>Shortlist and pick</strong><span>Choose from verified profiles, or let us match you.</span></li>
+    <li><strong>Pay by stage</strong><span>Each payment is released only after you approve the stage and the source files are uploaded.</span></li>
+    <li><strong>Track delivery</strong><span>Daily uploads in ABOS, with alerts if work stalls.</span></li>
+  </ol>
+  <a class="btn" href="mailto:care@anderbaher.com?subject=Post%20a%20project%20to%20the%20freelancer%20network">Post a project (pilot)</a>
+</div></section>
+
+<section class="cta" id="join"><div class="wrap">
+  <h2>Are you a designer or <em>craftsman?</em></h2>
+  <p>Apply with your portfolio and KYC. Approved freelancers get steady, fairly paid work with stage-wise payouts.</p>
+  <a class="btn" href="https://anderbaher.in/partner" rel="noopener">Apply on the partner page</a>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div>
+  <img src="assets/ab-logo.png" srcset="assets/ab-logo-2x.png 2x" alt="Ander Baher" style="height:52px;width:auto;display:block">
+  <p style="color:var(--ink-soft);font-size:.92rem;max-width:38ch;margin-top:10px">A tech-enabled design and build platform delivering interiors, landscapes and construction across Mumbai and Bangalore.</p>
+  <h4 style="margin-top:24px">The Trend Letter</h4>
+  <div class="newsletter"><input type="email" placeholder="you@example.com" aria-label="Email for newsletter"><button class="btn">Subscribe</button></div>
+</div>
+<div><h4>Explore</h4><ul>
+  <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+  <li><a href="magazine.html">Magazine</a></li><li><a href="shop.html">Shop</a></li>
+  <li><a href="freelancers.html">Freelancers</a></li><li><a href="about.html">About</a></li><li><a href="book-consultation.html">Book a consultation</a></li>
+</ul></div>
+<div><h4>Contact</h4><ul>
+  <li><a href="mailto:care@anderbaher.com">care@anderbaher.com</a></li>
+  <li><a href="tel:+919845373677">+91 98453 73677</a></li>
+  <li><a href="https://wa.me/919845373677">WhatsApp us</a></li>
+  <li>Bangalore &middot; Mumbai</li>
+</ul></div>
+</div>
+<div class="foot-base">
+  <span>&copy; 2026 Ander Baher &middot; Ander Baher Urban Services</span>
+  <span><a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="terms.html">Terms</a></span>
+</div>
+</div></footer>
+<script>
+/* PILOT SAMPLE DATA.
+   showWork:true  = freelancer chose to show their portfolio to everyone.
+   showWork:false/missing = hidden; companies must request access, and the freelancer decides. Replace with approved profiles exported from ABOS.
+   Never put ID, PAN, bank or phone details here: this page is public. */
+const FREELANCERS = [
+ {id:"s1",name:"Sample · Ar. A. Rao",role:"Architect",city:"Bengaluru",years:7,rate:"₹45/sq ft (design)",rateN:45,ontime:96,rating:4.8,projects:14,available:true,
+  skills:["Elevations","Working drawings","AutoCAD","SketchUp"],coa:true,
+  works:["Villa elevation, Yelahanka","Courtyard house, Hebbal","School site plan"],bio:"Residential elevations and courtyard houses; comfortable with site visits across north Bengaluru."},
+ {id:"s2",name:"Sample · K. Menon",role:"3D visualiser",city:"Mumbai",years:5,rate:"₹2,500/view",rateN:2500,ontime:92,rating:4.6,projects:22,available:true,showWork:true,
+  skills:["Renders","Lumion","V-Ray","Walkthroughs"],coa:false,
+  works:["Living room render","Terrace garden view","Retail facade walkthrough"],bio:"Photoreal interior and exterior views with two revision rounds per view."},
+ {id:"s3",name:"Sample · R. Iyer",role:"Landscape designer",city:"Bengaluru",years:9,rate:"₹30/sq ft",rateN:30,ontime:89,rating:4.7,projects:18,available:false,
+  skills:["Planting plans","Water features","Hardscape","AutoCAD"],coa:false,
+  works:["Stepped water courtyard","Rooftop garden, Indiranagar","Farmhouse landscape"],bio:"Courtyards, water features and low-maintenance planting for Bengaluru's climate."},
+ {id:"s4",name:"Sample · S. Khan",role:"Interior designer",city:"Mumbai",years:6,rate:"₹55/sq ft",rateN:55,ontime:94,rating:4.5,projects:11,available:true,
+  skills:["Space planning","Modular kitchens","BOQ","SketchUp"],coa:false,
+  works:["2BHK, Andheri","Clinic interiors","Modular kitchen set"],bio:"Compact Mumbai homes and clinics, with BOQs ready for execution."},
+ {id:"s5",name:"Sample · P. Gowda",role:"Draftsman",city:"Bengaluru",years:4,rate:"₹800/sheet",rateN:800,ontime:98,rating:4.4,projects:35,available:true,showWork:true,
+  skills:["CAD cleanup","Door/window details","Electrical layouts"],coa:false,
+  works:["Door & window schedule","Electrical layout","Staircase details"],bio:"Fast, clean CAD detailing from sketches or PDFs."},
+ {id:"s6",name:"Sample · M. Suthar",role:"Carpenter",city:"Mumbai",years:12,rate:"₹1,400/day",rateN:1400,ontime:90,rating:4.6,projects:40,available:false,
+  skills:["Wardrobes","Wall panelling","Site execution"],coa:false,
+  works:["Wardrobe wall","Fluted panelling","TV unit"],bio:"Site carpentry team of 3 for wardrobes, panelling and loose furniture."}
+];
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shortlist=new Set(), requested=new Set();
+const lockedWorks=f=>`<div class="locked"><span>🔒 Portfolio shared on request</span><small>${f.works.length} projects · the freelancer approves each company</small></div>`;
+const reqBtn=f=>f.showWork?'':`<button class="btn ghost req" data-req="${f.id}" ${requested.has(f.id)?'disabled':''}>${requested.has(f.id)?'Request sent':'Request to view work'}</button>`;
+[...new Set(FREELANCERS.map(f=>f.role))].sort().forEach(r=>$("#role").add(new Option(r,r)));
+[...new Set(FREELANCERS.map(f=>f.city))].sort().forEach(c=>$("#city").add(new Option(c,c)));
+function badges(f){return `<div class="badges"><span class="badge ok">KYC verified</span><span class="badge ok">Agreement signed</span>${f.coa?'<span class="badge ok">CoA registered</span>':''}</div>`}
+function render(){
+  const q=$("#q").value.trim().toLowerCase(), role=$("#role").value, city=$("#city").value, av=$("#avail").checked, sort=$("#sort").value;
+  let list=FREELANCERS.filter(f=>(!role||f.role===role)&&(!city||f.city===city)&&(!av||f.available)&&
+    (!q||[f.name,f.role,f.city,...f.skills].join(" ").toLowerCase().includes(q)));
+  const key={ontime:f=>-f.ontime,rating:f=>-f.rating,projects:f=>-f.projects,rate:f=>f.rateN}[sort];
+  list.sort((a,b)=>key(a)-key(b));
+  $("#count").textContent=`${list.length} of ${FREELANCERS.length} freelancers`;
+  $("#grid").innerHTML=list.map(f=>`<article class="fl reveal on">
+    ${f.showWork?`<div class="works">${f.works.map(w=>`<div class="ph">${esc(w)}</div>`).join("")}</div>`:`<div class="works">${lockedWorks(f)}</div>`}
+    <div class="fl-body">
+      <div class="fl-top"><h3>${esc(f.name)}</h3><span class="avail ${f.available?'yes':'no'}">${f.available?'● Available':'○ Booked'}</span></div>
+      <p class="role">${esc(f.role)} · ${esc(f.city)} · ${f.years} yrs</p>
+      <div class="stats"><div><b>${f.ontime}%</b><span>On time</span></div><div><b>${f.rating}</b><span>Rating</span></div><div><b>${f.projects}</b><span>Projects</span></div></div>
+      <div class="skills">${f.skills.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+      ${badges(f)}
+      <p class="price">${esc(f.rate)}</p>
+      ${reqBtn(f)}
+      <div class="fl-actions">
+        <button class="btn ghost" data-view="${f.id}">View profile</button>
+        <button class="btn ghost" data-pick="${f.id}" aria-pressed="${shortlist.has(f.id)}">${shortlist.has(f.id)?'Shortlisted':'Shortlist'}</button>
+      </div></div></article>`).join("")||'<p>No freelancers match these filters.</p>';
+}
+function updateSL(){
+  const names=FREELANCERS.filter(f=>shortlist.has(f.id)).map(f=>f.name);
+  $("#shortlist").hidden=!names.length; $("#sl-names").textContent=names.join(", ");
+  $("#sl-send").href="https://wa.me/919845373677?text="+encodeURIComponent("Hi Ander Baher, I'd like to hire from your freelancer network: "+names.join(", ")+". Project: ");
+}
+function view(id){
+  const f=FREELANCERS.find(x=>x.id===id);
+  $("#p-body").innerHTML=`<button class="btn ghost close" onclick="this.closest('dialog').close()">Close</button>
+   <p class="eyebrow">${esc(f.role)} · ${esc(f.city)}</p><h2 id="p-name">${esc(f.name)}</h2>
+   <p style="color:var(--ink-soft);margin-top:8px">${esc(f.bio)}</p>
+   ${f.showWork?`<div class="gal">${f.works.map(w=>`<div class="ph">${esc(w)}</div>`).join("")}</div>`:`<div class="gal">${lockedWorks(f)}</div>${reqBtn(f)}`}
+   ${badges(f)}
+   <dl><dt>Experience</dt><dd>${f.years} years</dd><dt>Indicative rate</dt><dd>${esc(f.rate)}</dd>
+   <dt>On-time delivery</dt><dd>${f.ontime}% of stages (from ABOS)</dd><dt>Rating</dt><dd>${f.rating} / 5 from ${f.projects} projects</dd>
+   <dt>Skills &amp; software</dt><dd>${f.skills.map(esc).join(", ")}</dd><dt>Availability</dt><dd>${f.available?'Available now':'Booked: join the waitlist'}</dd></dl>
+   <button class="btn" data-pick="${f.id}">${shortlist.has(f.id)?'Remove from shortlist':'Add to shortlist'}</button>`;
+  $("#profile").showModal();
+}
+document.addEventListener("click",e=>{
+  const v=e.target.closest("[data-view]"); if(v) return view(v.dataset.view);
+  const r=e.target.closest("[data-req]"); if(r){const f=FREELANCERS.find(x=>x.id===r.dataset.req); const co=prompt("Your company name (shared with the freelancer so they can decide):"); if(!co)return; requested.add(f.id); window.open("https://wa.me/919845373677?text="+encodeURIComponent(`Request to view work: ${f.name} (${f.role}, ${f.city}). Company: ${co}. Project: `),"_blank","noopener"); render(); if($("#profile").open) view(f.id); return;}
+  const p=e.target.closest("[data-pick]"); if(p){const id=p.dataset.pick; shortlist.has(id)?shortlist.delete(id):shortlist.add(id); render(); updateSL(); if($("#profile").open) view(id);}
+});
+$("#profile").addEventListener("click",e=>{if(e.target.id==="profile")e.target.close()});
+["#q","#role","#city","#sort","#avail"].forEach(s=>$(s).addEventListener("input",render));
+render();
+</script>
+
+<a class="fab" href="https://wa.me/919845373677?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20design%20project%20with%20Ander%20Baher." aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9C30 8.3 22.6 3 16 3zm6.9 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.2-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.5-.2-.2-1.5-2-1.5-3.8s1-2.7 1.3-3.1c.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.7l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.4 2.8 1.8 3.2 2 .4.2.6.2.9-.1.2-.3 1-1.2 1.3-1.6.3-.4.5-.3.9-.2.4.1 2.2 1 2.6 1.2.4.2.6.3.7.5.1.2.1.9-.2 1.7z"/></svg></a>
+</body>
+</html>
