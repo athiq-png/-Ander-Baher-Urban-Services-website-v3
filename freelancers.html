@@ -180,7 +180,7 @@ footer.site{padding:56px 0 40px;border-top:1px solid var(--line)}
 .fab svg{width:28px;height:28px;fill:#fff}
 .pilot-note{margin-top:22px;font-size:.85rem;color:var(--ink-soft);border-left:2px solid var(--saffron);padding-left:12px;max-width:60ch}
 .trust{padding:40px 0 8px}
-.trust-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust-list{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
 .trust-list p{font-size:.88rem;color:var(--ink-soft);margin-top:8px}
 .badge{font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-soft);display:inline-block;white-space:nowrap}
 .badge.ok{color:var(--leaf-deep);border-color:var(--leaf);background:#fff}
@@ -227,6 +227,11 @@ dialog::backdrop{background:rgba(36,32,26,.55)}
 .dlg .gal .locked{grid-column:1/-1}
 .btn.req{width:100%;justify-content:center;padding:9px 12px}
 .btn.req:disabled{opacity:.6;cursor:default}
+.credit{font-family:"DM Mono",monospace;font-size:.66rem;letter-spacing:.06em;color:var(--ink-soft);padding:6px 18px 0}
+.dlg .credit{padding:0 0 10px}
+.disclaimer{padding:40px 0 56px;font-size:.84rem;color:var(--ink-soft)}
+.disclaimer h2{font-family:"DM Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:12px;font-weight:500}
+.disclaimer ul{display:grid;gap:8px;padding-left:18px;max-width:90ch}
 .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:32px}
 .steps li{counter-increment:s;border-top:1px solid var(--line-strong);padding-top:14px;display:flex;flex-direction:column;gap:6px}
 .steps li::before{content:"0" counter(s);font-family:"DM Mono",monospace;color:var(--saffron-deep);font-size:.8rem}
@@ -259,6 +264,7 @@ dialog::backdrop{background:rgba(36,32,26,.55)}
     <li><span class="badge ok">Agreement signed</span><p>Stage payments, file ownership with the client, delay terms.</p></li>
     <li><span class="badge ok">Conflict declared</span><p>Any other job is declared in writing.</p></li>
     <li><span class="badge">On-time %</span><p>Measured from stage due dates in ABOS, not self-reported.</p></li>
+    <li><span class="badge ok">Files in ABOS</span><p>Every drawing, render and site photo is uploaded to ABOS before a stage is paid.</p></li>
   </ul>
 </section>
 
@@ -294,9 +300,19 @@ dialog::backdrop{background:rgba(36,32,26,.55)}
   <a class="btn" href="mailto:care@anderbaher.com?subject=Post%20a%20project%20to%20the%20freelancer%20network">Post a project (pilot)</a>
 </div></section>
 
+<section class="wrap disclaimer" aria-labelledby="disc-h">
+  <h2 id="disc-h">Disclaimer &amp; use of work</h2>
+  <ul>
+    <li>Freelancers in this network are independent contractors, not employees, partners or agents of Ander Baher, and cannot make commitments on its behalf.</li>
+    <li>Ander Baher verifies identity and a signed freelancer agreement before listing anyone. Ratings, on-time delivery and portfolios are shown as provided or as measured in ABOS. They do not guarantee future work.</li>
+    <li>When a company hires through the network, the contract for the work is between that company and the freelancer. Ander Baher provides verification, the platform and stage-payment handling, and is not liable for the work unless agreed in writing.</li>
+    <li>Project images are &copy; Ander Baher and shown with credit to the freelancer: &ldquo;Project by Ander Baher &middot; [Role]: [Name]&rdquo;. Client names and addresses are never shown without consent.</li>
+    <li>Portfolios marked &ldquo;shared on request&rdquo; are shown to a company only after the freelancer approves.</li>
+  </ul>
+</section>
 <section class="cta" id="join"><div class="wrap">
   <h2>Are you a designer or <em>craftsman?</em></h2>
-  <p>Apply with your portfolio and KYC. Approved freelancers get steady, fairly paid work with stage-wise payouts.</p>
+  <p>Apply with your portfolio and KYC. All project files and photos are uploaded to ABOS, and your work is co-branded with Ander Baher. Approved freelancers get steady, fairly paid work with stage-wise payouts.</p>
   <a class="btn" href="https://anderbaher.in/partner" rel="noopener">Apply on the partner page</a>
 </div></section>
 </main>
@@ -365,7 +381,7 @@ function render(){
   list.sort((a,b)=>key(a)-key(b));
   $("#count").textContent=`${list.length} of ${FREELANCERS.length} freelancers`;
   $("#grid").innerHTML=list.map(f=>`<article class="fl reveal on">
-    ${f.showWork?`<div class="works">${f.works.map(w=>`<div class="ph">${esc(w)}</div>`).join("")}</div>`:`<div class="works">${lockedWorks(f)}</div>`}
+    ${f.showWork?`<div class="works">${f.works.map(w=>`<div class="ph">${esc(w)}</div>`).join("")}</div><p class="credit">Project by Ander Baher · ${esc(f.role)}: ${esc(f.name)}</p>`:`<div class="works">${lockedWorks(f)}</div>`}
     <div class="fl-body">
       <div class="fl-top"><h3>${esc(f.name)}</h3><span class="avail ${f.available?'yes':'no'}">${f.available?'● Available':'○ Booked'}</span></div>
       <p class="role">${esc(f.role)} · ${esc(f.city)} · ${f.years} yrs</p>
@@ -389,7 +405,7 @@ function view(id){
   $("#p-body").innerHTML=`<button class="btn ghost close" onclick="this.closest('dialog').close()">Close</button>
    <p class="eyebrow">${esc(f.role)} · ${esc(f.city)}</p><h2 id="p-name">${esc(f.name)}</h2>
    <p style="color:var(--ink-soft);margin-top:8px">${esc(f.bio)}</p>
-   ${f.showWork?`<div class="gal">${f.works.map(w=>`<div class="ph">${esc(w)}</div>`).join("")}</div>`:`<div class="gal">${lockedWorks(f)}</div>${reqBtn(f)}`}
+   ${f.showWork?`<div class="gal">${f.works.map(w=>`<div class="ph">${esc(w)}</div>`).join("")}</div><p class="credit">Project by Ander Baher · ${esc(f.role)}: ${esc(f.name)}</p>`:`<div class="gal">${lockedWorks(f)}</div>${reqBtn(f)}`}
    ${badges(f)}
    <dl><dt>Experience</dt><dd>${f.years} years</dd><dt>Indicative rate</dt><dd>${esc(f.rate)}</dd>
    <dt>On-time delivery</dt><dd>${f.ontime}% of stages (from ABOS)</dd><dt>Rating</dt><dd>${f.rating} / 5 from ${f.projects} projects</dd>
